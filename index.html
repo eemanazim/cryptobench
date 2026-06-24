@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoBench // Classical Cryptanalysis Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">⬢</span> CryptoBench
+        </div>
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="cipher-lab">Cipher Lab</button>
+            <button class="tab-btn" data-tab="freq-analysis">Frequency Analysis</button>
+            <button class="tab-btn" data-tab="how-it-works">How It Works</button>
+        </div>
+    </nav>
+
+    <main class="content-container">
+        
+        <div id="error-box" class="error-msg hidden"></div>
+
+        <section id="cipher-lab" class="tab-content active">
+            <div class="lab-layout">
+                
+                <aside class="sidebar">
+                    <ul class="cipher-menu">
+                        <li class="menu-item active" data-cipher="caesar">Caesar Shift</li>
+                        <li class="menu-item" data-cipher="mono">Monoalphabetic</li>
+                        <li class="menu-item" data-cipher="playfair">Playfair Matrix</li>
+                        <li class="menu-item" data-cipher="hill">Hill Cipher</li>
+                        <li class="menu-item" data-cipher="vigenere">Vigenère Cipher</li>
+                        <li class="menu-item" data-cipher="otp">One-Time Pad</li>
+                        <li class="menu-item" data-cipher="railfence">Rail Fence Transposition</li>
+                        <li class="menu-item" data-cipher="rowcol">Row Column Transposition</li>
+                    </ul>
+                </aside>
+
+                <article class="workspace">
+                    <div class="workspace-header">
+                        <h2 id="cipher-title">Caesar Cipher</h2>
+                        <div class="badge-container">
+                            <span id="badge-type" class="badge type-badge">Substitution</span>
+                            <span id="badge-strength" class="badge strength-weak">Weak</span>
+                        </div>
+                    </div>
+                    <p id="cipher-desc" class="cipher-description">
+                        Shift each letter by the key number (0–25), wrapping around A–Z.
+                    </p>
+
+                    <div class="io-grid">
+                        <div class="field-group">
+                            <label for="plaintext-input">Payload Input Data (Plaintext / Ciphertext)</label>
+                            <textarea id="plaintext-input" placeholder="Type or paste your execution string here..."></textarea>
+                        </div>
+                        <div class="field-group">
+                            <div class="label-row">
+                                <label id="key-label" for="cipher-key">Shift Value (0-25)</label>
+                            </div>
+                            <div id="key-input-wrapper">
+                                <input type="number" id="cipher-key" min="0" max="25" value="3">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-bar">
+                        <button id="btn-encrypt" class="btn-primary">Execute Encryption</button>
+                        <button id="btn-decrypt" class="btn-secondary">Execute Decryption</button>
+                        <button id="btn-swap" class="btn-secondary">Swap Fields ⇄</button>
+                    </div>
+
+                    <div id="visualizer-container" class="visualizer-box hidden">
+                        <h3>Dynamic Matrix Array / Structural Visualizer Layout</h3>
+                        <div id="visualizer-output"></div>
+                    </div>
+
+                    <div class="io-grid">
+                        <div class="field-group">
+                            <div class="label-row">
+                                <label for="ciphertext-output">Processed Outcome Result Payload</label>
+                                <button id="btn-copy" class="btn-copy">Copy to Clipboard</button>
+                            </div>
+                            <textarea id="ciphertext-output" readonly placeholder="Output string will generate here..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">Input Bytes Length</span>
+                            <span id="stat-input-len" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Output Bytes Length</span>
+                            <span id="stat-output-len" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Active Key Config</span>
+                            <span id="stat-key-used" class="stat-value">3</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="freq-analysis" class="tab-content">
+            <div class="analysis-container">
+                <h2>Automated Frequency Analysis Cryptanalysis</h2>
+                <p class="section-note">
+                    Monitors structural single-letter character probability distributions within an intercepts cache against typical standard English statistical trends.
+                </p>
+
+                <div class="io-grid">
+                    <div class="field-group">
+                        <label for="analysis-input">Target Ciphertext String To Analyze</label>
+                        <textarea id="analysis-input" placeholder="Paste structural intercept logs here..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <label for="analysis-cipher-type">Assumed Cipher Method</label>
+                        <select id="analysis-cipher-type" class="styled-select">
+                            <option value="caesar">Monoalphabetic (1-to-1 Shift) / Caesar Cipher</option>
+                            <option value="mono">Arbitrary Monoalphabetic Substitution Map</option>
+                        </select>
+                        <button id="btn-analyze" class="btn-primary space-top">Run Cryptanalysis Evaluation</button>
+                    </div>
+                </div>
+
+                <div class="chart-wrapper">
+                    <canvas id="frequencyChart"></canvas>
+                </div>
+
+                <div class="results-box">
+                    <h3>Mathematical Extraction Results Summary</h3>
+                    <p class="guess-row">Most Probable Guessed Key Signature: <span id="cracked-key" class="highlight-text">None Identified</span></p>
+                    <div class="field-group space-top">
+                        <label for="cracked-output">Derived Probable Original Plaintext Output Prediction</label>
+                        <textarea id="cracked-output" readonly placeholder="Calculated plaintext results will auto-populate here..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="tab-content">
+            <div class="educational-container">
+                <h2>Theoretical Reference Blueprint Matrix</h2>
+                <p class="section-note">
+                    A comprehensive mathematical reference manual mapping algorithmic structures, security bounds, and operational logic for core architectural review.
+                </p>
+
+                <div class="info-grid" id="educational-grid">
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3>Caesar Cipher</h3>
+                            <span class="badge type-badge">Substitution</span>
+                            <span class="badge strength-weak">Weak</span>
+                        </div>
+                        <p class="security-desc"><strong>Security Level:</strong> Completely broken. Susceptible to brute-force guessing and letter-frequency mapping.</p>
+                        <div class="example-box">
+                            <strong>Worked Example (Key = 3):</strong><br>
+                            Plaintext: <code>HELLO</code><br>
+                            Shift Step: H(+3)=K, E(+3)=H, L(+3)=O, L(+3)=O, O(+3)=R<br>
+                            Ciphertext: <code>KHOOR</code>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3>Monoalphabetic</h3>
+                            <span class="badge type-badge">Substitution</span>
+                            <span class="badge strength-weak">Weak</span>
+                        </div>
+                        <p class="security-desc"><strong>Security Level:</strong> Weak. Even though it has a massive keyspace ($26!$), it leaves original English frequency fingerprints untouched.</p>
+                        <div class="example-box">
+                            <strong>Worked Example (Key: QWERTY...):</strong><br>
+                            Plaintext: <code>HELLO</code><br>
+                            Map Step: H&rarr;I, E&rarr;T, L&rarr;K, O&rarr;M<br>
+                            Ciphertext: <code>ITKKM</code>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3>Playfair Cipher</h3>
+                            <span class="badge type-badge">Substitution</span>
+                            <span class="badge strength-moderate">Moderate</span>
+                        </div>
+                        <p class="security-desc"><strong>Security Level:</strong> Moderate. Encrypting pairs (digraphs) flattens single-letter frequency charts completely.</p>
+                        <div class="example-box">
+                            <strong>Worked Example (Key = MONARCHY):</strong><br>
+                            Plaintext: HE L L O &rarr; split pairs &rarr; <code>HE LX LO</code><br>
+                            Grid Step: Rectangle swap on 5x5 matrix keys<br>
+                            Ciphertext: <code>RM BP VA</code>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3>Hill Cipher</h3>
+                            <span class="badge type-badge">Substitution</span>
+                            <span class="badge strength-moderate">Moderate</span>
+                        </div>
+                        <p class="security-desc"><strong>Security Level:</strong> Moderate. Vulnerable to known-plaintext attacks using linear matrix algebra inversion.</p>
+                        <div class="example-box">
+                            <strong>Worked Example (Key Matrix [3,3 / 2,5]):</strong><br>
+                            Plaintext: HE &rarr; Vector $\begin{pmatrix} 7 \\ 4 \end{pmatrix}$<br>
+                            Math Step: Key Matrix $\times$ Vector $\pmod{26}$<br>
+                            Ciphertext: <code>HI</code>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3>Vigenère Cipher</h3>
+                            <span class="badge type-badge">Substitution</span>
+                            <span class="badge strength-moderate">Moderate</span>
+                        </div>
+                        <p class="security-desc"><strong>Security Level:</strong> Moderate. Broken using Kasiski examination to find the key length, then applying frequency cracking loops.</p>
+                        <div class="example-box">
+                            <strong>Worked Example (Key = LEMON):</strong><br>
+                            Plaintext: <code>HELLO</code> &rarr; Key: <code>LEMON</code><br>
+                            Shift Step: H(+11)=S, E(+4)=I, L(+12)=X...<br>
+                            Ciphertext: <code>SIWGF</code>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3>One-Time Pad</h3>
+                            <span class="badge type-badge">Substitution</span>
+                            <span class="badge strength-strong">Unbreakable</span>
+                        </div>
+                        <p class="security-desc"><strong>Security Level:</strong> Perfectly Secure. Mathematically impossible to crack without the key because all plaintext possibilities are equally probable.</p>
+                        <div class="example-box">
+                            <strong>Worked Example (Key = XMCKL):</strong><br>
+                            Plaintext: <code>HELLO</code> &rarr; Random Key: <code>XMCKL</code><br>
+                            Shift Step: Modular additions matching lengths exactly<br>
+                            Ciphertext: <code>EQNVZ</code>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3>Rail Fence</h3>
+                            <span class="badge type-badge">Transposition</span>
+                            <span class="badge strength-weak">Weak</span>
+                        </div>
+                        <p class="security-desc"><strong>Security Level:</strong> Extremely weak. Letter frequencies match normal text perfectly; easily solved by tracing depth patterns.</p>
+                        <div class="example-box">
+                            <strong>Worked Example (Rails = 2):</strong><br>
+                            Plaintext: H L O / E L &rarr; written as zigzag<br>
+                            Read Step: Top rail strings followed by bottom row elements<br>
+                            Ciphertext: <code>HLOEL</code>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3>Row Column</h3>
+                            <span class="badge type-badge">Transposition</span>
+                            <span class="badge strength-weak">Weak</span>
+                        </div>
+                        <p class="security-desc"><strong>Security Level:</strong> Weak. Easily compromised by guessing column widths and looking for common English bigrams (like TH, HE).</p>
+                        <div class="example-box">
+                            <strong>Worked Example (Key = CAB):</strong><br>
+                            Plaintext rows: <code>HEL / LOX</code><br>
+                            Read Step: Read columns in alphabetical key order (A-B-C)<br>
+                            Ciphertext: <code>EXLOHT</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
